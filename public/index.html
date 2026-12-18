@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Question and Answer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>PDF Question and Answer</h1>
+
+    <section class="card">
+      <h2>1. Upload a PDF</h2>
+      <input type="file" id="pdfFile" accept="application/pdf">
+
+      <div class="row">
+        <label>Chunk size
+          <input type="number" id="chunkSize" value="500" min="50" max="5000">
+        </label>
+        <label>Overlap
+          <input type="number" id="overlap" value="50" min="0" max="1000">
+        </label>
+      </div>
+
+      <button id="uploadBtn">Upload and chunk</button>
+      <p id="uploadStatus" class="status"></p>
+      <div id="chunks"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Ask a question</h2>
+      <div class="row">
+        <input type="text" id="question" placeholder="Ask something about the PDF">
+        <button id="askBtn">Ask</button>
+      </div>
+      <p id="askStatus" class="status"></p>
+      <div id="answer"></div>
+    </section>
+  </main>
+
+  <script src="client.js"></script>
+</body>
+</html>
